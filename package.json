@@ -8,7 +8,9 @@
 		"build": "tsc && vite build",
 		"preview": "vite preview",
 		"tauri": "tauri",
-		"logcat": "adb logcat --pid=$(adb shell pidof -s com.mateuszmanczak.tauri_app)"
+		"logcat": "adb logcat --pid=$(adb shell pidof -s com.mateuszmanczak.tauri_app)",
+		"android-build": "tauri android build --debug",
+		"android-install": "adb install ./src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk"
 	},
 	"dependencies": {
 		"@tauri-apps/api": "^2",

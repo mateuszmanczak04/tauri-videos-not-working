@@ -48,12 +48,6 @@ const redirect = async () => {
 	}, 100);
 };
 
-button.addEventListener('click', async () => {
-	await fetchFiles();
-	await fixHtmlBasePath();
-	await redirect();
-});
-
 const ensureAppDataDir = async () => {
 	try {
 		await mkdir(await appDataDir(), { recursive: true });
@@ -62,4 +56,9 @@ const ensureAppDataDir = async () => {
 	}
 };
 
-await ensureAppDataDir();
+button.addEventListener('click', async () => {
+	await ensureAppDataDir();
+	await fetchFiles();
+	await fixHtmlBasePath();
+	await redirect();
+});
